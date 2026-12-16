@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drkingbd — Telegram bots, tools and digital goods</title>
+<meta name="description" content="Telegram bots, mini apps, digital products and channels from drkingbd.">
+<link rel="icon" href="assets/crown.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#"><img src="assets/crown.svg" alt="" width="36" height="36">drkingbd</a>
+  <nav><a href="#bots">Bots</a><a href="#products">Shop</a><a href="#channels">Channels</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <svg class="pulse" viewBox="0 0 1200 300" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#6d4aff"/><stop offset=".55" stop-color="#f5c451"/><stop offset="1" stop-color="#4df0c0"/></linearGradient></defs><path pathLength="1" d="M0 220H330l30-30 25 30h55l55-170 90 110 70-145 70 145 90-110 55 170h60l25-45 25 45H1200"/></svg>
+    <h1 data-text="headline">drkingbd</h1>
+    <p data-text="intro"></p>
+    <div class="actions"><a class="btn" href="#bots">Explore the bots</a><a class="btn ghost" href="https://t.me/drkingbd" target="_blank" rel="noopener">Message us</a></div>
+  </section>
+  <section id="bots"><h2>Telegram bots</h2>
+    <div class="tools"><input id="q" type="search" placeholder="Search bots" aria-label="Search bots"><div id="filters"></div></div>
+    <ul class="grid" data-list="bots"></ul><p id="none" hidden>No bot matches. Try another word or choose All.</p></section>
+  <section id="products"><h2>Shop</h2><ul class="grid wide" data-list="products"></ul></section>
+  <section id="miniApps"><h2>Telegram mini apps</h2><ul class="grid" data-list="miniApps"></ul></section>
+  <section id="androidApps"><h2>Android apps</h2><ul class="grid" data-list="androidApps"></ul></section>
+  <section id="projects"><h2>Projects</h2><ul class="rows" data-list="projects"></ul></section>
+  <section id="channels"><h2>Channels</h2><ul class="rows" data-list="channels"></ul></section>
+  <section id="contact"><h2>Talk to drkingbd</h2><ul class="actions" data-list="contact"></ul></section>
+</main>
+<footer>© <span id="year"></span> drkingbd</footer>
+<script src="app.js" defer></script>
+</body></html>

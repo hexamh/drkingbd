@@ -1,0 +1,35 @@
+{
+  "brand": { "name": "drkingbd", "headline": "Bots, tools and digital goods, ruled from Telegram.", "intro": "drkingbd builds Telegram bots and runs a crypto-friendly digital shop." },
+  "contact": [
+    { "name": "Message on Telegram", "url": "https://t.me/drkingbd" },
+    { "name": "Chat on WhatsApp", "url": "https://wa.me/22541297930" }
+  ],
+  "products": [
+    { "name": "Visatk Shop", "desc": "Digital goods and software licenses with automated delivery and crypto checkout.", "url": "https://visatk.us" },
+    { "name": "MegaCloud Shop Bot", "desc": "Shop from inside Telegram.", "url": "https://t.me/MegaCloudShopBot" }
+  ],
+  "bots": [
+    { "name": "Temp Mail", "user": "ttmpmail_bot", "desc": "Temporary email addresses", "tag": "Privacy" },
+    { "name": "Virtual UK SMS", "user": "SmsBusUkBot", "desc": "Virtual UK numbers for SMS", "tag": "Privacy" },
+    { "name": "JSON Viewer", "user": "jsonshow_bot", "desc": "Read and inspect JSON", "tag": "Developer" },
+    { "name": "FileNest Plus", "user": "FileNestPlusBot", "desc": "File hosting", "tag": "Files" },
+    { "name": "Drive Search", "user": "drivesearchBot", "desc": "Search Google Drive", "tag": "Files" },
+    { "name": "Secure Vault", "user": "vault100_bot", "desc": "Keep items in a private vault", "tag": "Privacy" },
+    { "name": "Auto Forwarder", "user": "CNForward_Bot", "desc": "Forward messages automatically", "tag": "Groups" },
+    { "name": "Auto Reactions", "user": "", "desc": "Automatic message reactions", "tag": "Groups" },
+    { "name": "Raven HQ", "user": "RavenHqBot", "desc": "Multi-tool headquarters", "tag": "Developer" },
+    { "name": "Group Privacy Plus", "user": "GroupPrivacyPlusBot", "desc": "Group management", "tag": "Groups" }
+  ],
+  "miniApps": [],
+  "androidApps": [],
+  "projects": [
+    { "name": "drkingbd.cc", "desc": "The drkingbd home on the web.", "url": "https://drkingbd.cc" },
+    { "name": "visatk.us", "desc": "Digital goods storefront.", "url": "https://visatk.us" }
+  ],
+  "channels": [
+    { "name": "CyberCoderBD", "url": "https://t.me/CyberCoderBD" },
+    { "name": "Digital Cloud Soft", "url": "https://t.me/digitalcloudsoft" },
+    { "name": "USDT Global News", "url": "https://t.me/UsdtGlobalNews" },
+    { "name": "Visatk", "url": "https://t.me/visatkus" }
+  ]
+}
