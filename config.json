@@ -1,15 +1,15 @@
 {
-  "brand": { "name": "drkingbd", "headline": "Bots, tools and digital goods, ruled from Telegram.", "intro": "drkingbd builds Telegram bots and runs a crypto-friendly digital shop." },
+  "brand": { "name": "𝗗𝗥𝗞𝗜𝗡𝗚𝗕𝗗 ⚡️", "headline": "Bots, tools and digital goods, ruled from Telegram.", "intro": "Field-tested pentest courses, CTF prep, and red-team tooling — built by practitioners, for practitioners." },
   "contact": [
-    { "name": "Message on Telegram", "url": "https://t.me/drkingbd" },
-    { "name": "Chat on WhatsApp", "url": "https://wa.me/22541297930" }
+    { "name": "Telegram", "url": "https://t.me/drkingbd" },
+    { "name": "WhatsApp", "url": "https://wa.me/22541297930" }
   ],
   "products": [
     { "name": "ULTRA Config Making Course", "desc": "ULTRA Config Making Course – Master OpenBullet 1/2 & SilverBullet configs. Bypass Cloudflare, Akamai, reCAPTCHA, hCaptcha, PX, and more. SSL unpinning, API configs, and high-tier captures. 0 to 100. All countries.", "url": "course.html", "sold": 214, "rating": 4.9, "reviews": 58 },
     { "name": "Visatk Shop", "desc": "Digital goods and software licenses with automated delivery and crypto checkout.", "url": "https://visatk.us", "sold": 3400, "rating": 4.8, "reviews": 612 },
     { "name": "MegaCloud Shop Bot", "desc": "Shop from inside Telegram.", "url": "https://t.me/MegaCloudShopBot", "sold": 980, "rating": 4.6, "reviews": 145 },
-    { "name": "Config Pack: Starter Bundle", "desc": "Tested wrangler.jsonc templates for Workers, Durable Objects and KV. Order by message.", "url": "https://t.me/drkingbd", "sold": 331, "rating": 4.7, "reviews": 64 },
-    { "name": "1-on-1 Setup Help", "desc": "A developer walks your config through deploy, live on a call.", "url": "https://wa.me/22541297930?text=I%20want%20setup%20help", "sold": 97, "rating": 5.0, "reviews": 31 }
+    { "name": "CC + FULLZ | + Balance", "desc": "USA Spendable Credit Card – Live balance $1,000+. Full owner info included. No OTP verification required. Ready for online use.", "url": "https://t.me/drkingbd", "sold": 331, "rating": 4.7, "reviews": 64 },
+    { "name": "Private ULP Cloud | URL:LOGIN:PASS", "desc": "Private ULP Cloud – Daily fresh logs in URL:LOGIN:PASS format. 1GB posted every day. Global coverage. Lifetime subscription. Instant access.", "url": "https://wa.me/22541297930?text=I%20want%20setup%20help", "sold": 97, "rating": 5.0, "reviews": 31 }
   ],
   "course": {
     "name": "ULTRA Config Making Course",
@@ -50,6 +50,48 @@
       { "name": "chirosz", "verified": true, "rating": 5, "text": "Templates alone saved me a weekend of debugging KV bindings." }
     ]
   },
+    "id": "combo-dumping-course",
+      "name": "ULTIMATE Combo Dumping Masterclass",
+      "image": "courses/gallery/fd70326bf8d74f06a70e443e43bbd69f.webp",
+      "price": "$79",
+      "originalPrice": "$150",
+      "sold": 132,
+      "rating": 4.8,
+      "reviewCount": 37,
+      "payMethods": ["USDT", "BTC", "ETH", "TRX"],
+      "tagline": "ULTIMATE Combo Dumping Masterclass – Ready-made videos, UHQ combos, private methods, dork techniques. All countries covered.",
+      "buyUrl": "https://wa.me/22541297930?text=I%20want%20the%20ULTRA%20Bot%20Building%20Course",
+      "gallery": [
+        { "src": "courses/gallery/fd70326bf8d74f06a70e443e43bbd69f.webp", "alt": "Combo | ULP" },
+        { "src": "courses/gallery/g2.svg", "alt": "The most complete combo-dumping training on the market — not theory, not fluff, but proven, battle-tested techniques that generate thousands of high-quality combos daily." },
+        { "src": "courses/gallery/g1.svg", "alt": "UHQ Combos: Ultra‑high‑quality combo lists, sourced from private breaches, fully validated and deduplicated — ready to use or sell" }
+      ],
+      "description": [
+        "Package Includes: 2+ hours of HD video training, Private dork list (100+ dorks for all countries), UHQ combo starter pack (10,000+ verified combos), Toolset pack (checkers, parsers, validators), Lifetime access + future updates, Private Telegram support channel.",
+        "Private Dork Method: Advanced Google dorking and search-engine manipulation techniques to uncover vulnerable targets, open directories, and exposed credentials across the web",
+        "UHQ Combos: Ultra‑high‑quality combo lists, sourced from private breaches, fully validated and deduplicated — ready to use or sell."
+      ],
+      "includes": [
+        "Full video course, watch at your own pace",
+        "Ready-Made Videos: Over 2 hours of step-by-step video training covering everything from setup to advanced dorking — watch, learn, and apply immediately.",
+        "Private access link delivered instantly",
+        "Direct Telegram support from drkingbd"
+      ],
+      "faq": [
+        { "q": "Do I need the config course first?", "a": "No. This course stands alone, though the two pair well together." },
+        { "q": "How fast do I get access?", "a": "Immediately after payment, you receive a private access link. No manual approval." },
+        { "q": "What if I need help?", "a": "Message @drkingbd on Telegram with your order details." }
+      ],
+      "reviews": [
+        { "name": "RainCoat", "verified": true, "rating": 5, "text": "My first bot went from toy to something people actually use in a week." },
+        { "name": "Boggy2000", "verified": true, "rating": 5, "text": "The Durable Object section made per-chat state finally click for me." },
+        { "name": "Mingchin", "verified": true, "rating": 4, "text": "Good pace. Wish there was more on inline keyboards." }
+      ],
+   "tools": [
+    { "name": "Config Validator", "desc": "Lint your wrangler.jsonc before deploy and catch bad bindings early.", "url": "https://t.me/drkingbd?text=Ask%20about%20Config%20Validator", "image": "assets/tools/config-validator.svg", "demo": true },
+    { "name": "Webhook Tester", "desc": "Send test payloads at your bot's webhook and inspect the response.", "url": "https://t.me/drkingbd?text=Ask%20about%20Webhook%20Tester", "image": "assets/tools/g2.svg", "demo": true },
+    { "name": "Bot Uptime Monitor", "desc": "Get a Telegram ping the moment your bot's webhook goes quiet.", "url": "https://t.me/drkingbd?text=Ask%20about%20Uptime%20Monitor", "image": "assets/tools/uptime-monitor.svg", "demo": true }
+  ],
   "bots": [
     { "name": "Temp Mail", "user": "ttmpmail_bot", "desc": "Temporary email addresses", "tag": "Privacy" },
     { "name": "Virtual UK SMS", "user": "SmsBusUkBot", "desc": "Virtual UK numbers for SMS", "tag": "Privacy" },
