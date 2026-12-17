@@ -8,8 +8,8 @@
     { "name": "ULTRA Config Making Course", "desc": "ULTRA Config Making Course – Master OpenBullet 1/2 & SilverBullet configs. Bypass Cloudflare, Akamai, reCAPTCHA, hCaptcha, PX, and more. SSL unpinning, API configs, and high-tier captures. 0 to 100. All countries.", "url": "course.html", "sold": 214, "rating": 4.9, "reviews": 58 },
     { "name": "Visatk Shop", "desc": "Digital goods and software licenses with automated delivery and crypto checkout.", "url": "https://visatk.us", "sold": 3400, "rating": 4.8, "reviews": 612 },
     { "name": "MegaCloud Shop Bot", "desc": "Shop from inside Telegram.", "url": "https://t.me/MegaCloudShopBot", "sold": 980, "rating": 4.6, "reviews": 145 },
-    { "name": "CC + FULLZ | + Balance", "desc": "USA Spendable Credit Card – Live balance $1,000+. Full owner info included. No OTP verification required. Ready for online use.", "url": "https://t.me/drkingbd", "sold": 331, "rating": 4.7, "reviews": 64 },
-    { "name": "Private ULP Cloud | URL:LOGIN:PASS", "desc": "Private ULP Cloud – Daily fresh logs in URL:LOGIN:PASS format. 1GB posted every day. Global coverage. Lifetime subscription. Instant access.", "url": "https://wa.me/22541297930?text=I%20want%20setup%20help", "sold": 97, "rating": 5.0, "reviews": 31 }
+    { "name": "CC + FULLZ | + Balance", "desc": "USA Spendable Credit Card – Live balance $1,000+. Full owner info included. No OTP verification required. Ready for online use.", "url": "https://visatk.us", "sold": 331, "rating": 4.7, "reviews": 64 },
+    { "name": "Private ULP Cloud | URL:LOGIN:PASS", "desc": "Private ULP Cloud – Daily fresh logs in URL:LOGIN:PASS format. 1GB posted every day. Global coverage. Lifetime subscription. Instant access.", "url": "https://t.me/MegaCloudShopBot", "sold": 97, "rating": 5.0, "reviews": 31 }
   ],
   "course": {
     "name": "ULTRA Config Making Course",
@@ -60,7 +60,7 @@
       "reviewCount": 37,
       "payMethods": ["USDT", "BTC", "ETH", "TRX"],
       "tagline": "ULTIMATE Combo Dumping Masterclass – Ready-made videos, UHQ combos, private methods, dork techniques. All countries covered.",
-      "buyUrl": "https://wa.me/22541297930?text=I%20want%20the%20ULTRA%20Bot%20Building%20Course",
+      "buyUrl": "dumping.html",
       "gallery": [
         { "src": "courses/gallery/fd70326bf8d74f06a70e443e43bbd69f.webp", "alt": "Combo | ULP" },
         { "src": "courses/gallery/g2.svg", "alt": "The most complete combo-dumping training on the market — not theory, not fluff, but proven, battle-tested techniques that generate thousands of high-quality combos daily." },
@@ -108,7 +108,7 @@
   "androidApps": [],
   "projects": [
     { "name": "drkingbd.cc", "desc": "The drkingbd home on the web.", "url": "https://drkingbd.cc" },
-    { "name": "visatk.us", "desc": "Digital goods storefront.", "url": "https://visatk.us" }
+    { "name": "visatk.us", "desc": "Digital goods", "url": "https://visatk.us" }
   ],
   "channels": [
     { "name": "CyberCoderBD", "url": "https://t.me/CyberCoderBD" },
