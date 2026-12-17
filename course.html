@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://drkingbd.cc/course.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/crown.svg">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&family=Unbounded:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="course.css">
 <script type="application/ld+json">
@@ -44,15 +44,21 @@
     <div class="course-copy">
       <h1 data-text="name">ULTRA Config Making Course</h1>
       <p class="tagline" data-text="tagline"></p>
+      <p class="trust" id="trust"></p>
       <ul class="badges">
         <li>⚡ Instant access after payment</li>
         <li>🔒 Private access link</li>
       </ul>
-      <div class="buy">
+      <div class="price-row" id="priceRow">
+        <span class="old-price" id="oldPrice" hidden></span>
         <span class="price" data-text="price">$99</span>
-        <a id="buy" class="btn" href="#" target="_blank" rel="noopener noreferrer">Buy now</a>
+        <span class="discount" id="discount" hidden></span>
       </div>
-      <p class="fineprint">You'll get a private link right after payment. Keep it to yourself — it's issued for you.</p>
+      <div class="buy">
+        <a id="buy" class="btn" href="#" target="_blank" rel="noopener noreferrer">⚡ Buy now</a>
+      </div>
+      <p class="fineprint">You'll be taken to secure checkout. A private link arrives right after payment — keep it to yourself, it's issued for you.</p>
+      <ul class="pay-pills" id="payPills"></ul>
     </div>
     <div class="gallery" id="gallery" aria-label="Course preview images"></div>
   </section>
@@ -64,6 +70,11 @@
       <ul id="includes"></ul>
       <a class="btn wide-btn" id="buy2" href="#" target="_blank" rel="noopener noreferrer">Buy now — <span data-text="price">$99</span></a>
     </aside>
+  </section>
+
+  <section class="reviews">
+    <h2 id="reviewsTitle">Reviews</h2>
+    <div class="review-grid" id="reviews"></div>
   </section>
 
   <section class="faq">

@@ -41,6 +41,17 @@ const icon = (name) => {
   return svg;
 };
 
+const compact = (n) => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
+const stars = (rating) => '★'.repeat(Math.round(rating)) + '☆'.repeat(5 - Math.round(rating));
+function meta(i) {
+  if (!i.rating && !i.sold) return null;
+  const bits = [];
+  if (i.rating) bits.push(el('span', { className: 'stars', textContent: stars(i.rating) }));
+  if (i.rating) bits.push(el('span', { textContent: `${i.rating.toFixed(1)}${i.reviews ? ` (${compact(i.reviews)})` : ''}` }));
+  if (i.sold) bits.push(el('span', { textContent: `${compact(i.sold)} sold` }));
+  return el('p', { className: 'meta' }, ...bits);
+}
+
 let toastTimer;
 function toast(text) {
   $('#toast').textContent = text;
@@ -56,6 +67,7 @@ function card(i) {
     i.image ? el('img', { src: i.image, alt: '', width: 52, height: 52 }) : icon(i.name),
     el('h3', { textContent: i.name }),
     el('p', { textContent: i.desc || '' }),
+    meta(i),
     el('div', { className: 'foot' },
       url ? link(url, { textContent: i.user ? 'Open bot' : 'Open' }) : el('span', { textContent: 'Coming soon' }),
       i.user && el('button', { type: 'button', className: 'copy', textContent: `@${i.user}`, title: 'Copy username', onclick: () => copy(`@${i.user}`) })));
@@ -115,6 +127,19 @@ function setupSearch(bots) {
   apply();
 }
 
+function renderStats(data) {
+  const el_ = $('#stats');
+  if (!el_) return;
+  const rated = (data.products ?? []).filter((p) => p.rating);
+  const sold = (data.products ?? []).reduce((sum, p) => sum + (p.sold || 0), 0);
+  const avg = rated.length ? rated.reduce((sum, p) => sum + p.rating, 0) / rated.length : 0;
+  el_.replaceChildren(
+    el('li', {}, el('b', { textContent: `${compact(sold)}+` }), el('span', { textContent: 'orders delivered' })),
+    el('li', {}, el('b', { textContent: avg ? avg.toFixed(1) : '—' }), el('span', { textContent: `average rating · ${rated.reduce((s, p) => s + (p.reviews || 0), 0)} reviews` })),
+    el('li', {}, el('b', { textContent: String((data.bots ?? []).length) }), el('span', { textContent: 'bots live' })),
+    el('li', {}, el('b', { textContent: String((data.channels ?? []).length) }), el('span', { textContent: 'channels' })));
+}
+
 async function init() {
   $('#year').textContent = new Date().getFullYear();
   const res = await fetch('config.json');
@@ -129,6 +154,7 @@ async function init() {
   }
   setupSearch(data.bots ?? []);
   setupVerify(data);
+  renderStats(data);
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 $('#verify').addEventListener('submit', (e) => e.preventDefault());
