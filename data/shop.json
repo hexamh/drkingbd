@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Visatk Shop",
+    "desc": "Digital goods and software licenses with automated delivery and crypto checkout.",
+    "url": "https://visatk.us",
+    "image": "assets/products/visatk.svg",
+    "sold": 3400,
+    "rating": 4.8,
+    "reviews": 612
+  },
+  {
+    "name": "MegaCloud Shop Bot",
+    "desc": "Shop from inside Telegram.",
+    "url": "https://t.me/MegaCloudShopBot",
+    "image": "assets/products/megacloud.svg",
+    "sold": 980,
+    "rating": 4.6,
+    "reviews": 145
+  }
+]

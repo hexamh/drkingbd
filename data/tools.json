@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Config Validator",
+    "desc": "Lint your wrangler.jsonc before deploy and catch bad bindings early.",
+    "url": "https://t.me/drkingbd?text=Ask%20about%20Config%20Validator",
+    "image": "assets/tools/config-validator.svg",
+    "demo": true
+  },
+  {
+    "name": "Webhook Tester",
+    "desc": "Send test payloads at your bot's webhook and inspect the response.",
+    "url": "https://t.me/drkingbd?text=Ask%20about%20Webhook%20Tester",
+    "image": "assets/tools/webhook-tester.svg",
+    "demo": true
+  },
+  {
+    "name": "Bot Uptime Monitor",
+    "desc": "Get a Telegram ping the moment your bot's webhook goes quiet.",
+    "url": "https://t.me/drkingbd?text=Ask%20about%20Uptime%20Monitor",
+    "image": "assets/tools/uptime-monitor.svg",
+    "demo": true
+  }
+]

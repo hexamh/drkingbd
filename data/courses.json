@@ -1,0 +1,170 @@
+[
+  {
+    "id": "config-making",
+    "name": "ULTRA Config Making Course",
+    "image": "assets/courses/config-making.svg",
+    "price": "$99",
+    "originalPrice": "$205",
+    "sold": 214,
+    "rating": 4.9,
+    "reviewCount": 58,
+    "payMethods": [
+      "USDT",
+      "BTC",
+      "ETH",
+      "TRX"
+    ],
+    "tagline": "Stop copy-pasting configs you don't understand. Build your own, from zero.",
+    "buyUrl": "https://wa.me/22541297930?text=I%20want%20the%20ULTRA%20Config%20Making%20Course",
+    "gallery": [
+      {
+        "src": "assets/course/gal-1.svg",
+        "alt": "Deploying a config with wrangler in a terminal"
+      },
+      {
+        "src": "assets/course/gal-2.svg",
+        "alt": "wrangler.jsonc, a Durable Object and AI Gateway setup side by side"
+      },
+      {
+        "src": "assets/course/gal-3.svg",
+        "alt": "A config core connected to four linked services"
+      },
+      {
+        "src": "assets/course/gal-4.svg",
+        "alt": "A private access link delivered after checkout"
+      }
+    ],
+    "description": [
+      "This course teaches you to build the configs behind bots, shops and gateways yourself, instead of trusting ones you found online.",
+      "You'll go from a blank wrangler.jsonc to a deployed, working setup: routing, secrets, storage bindings and the mistakes that leak them.",
+      "Payment unlocks a private access link immediately. No waiting, no approval queue."
+    ],
+    "includes": [
+      "Full video course, watch at your own pace",
+      "Copy-ready config templates",
+      "Private access link delivered instantly",
+      "Direct Telegram support from drkingbd"
+    ],
+    "faq": [
+      {
+        "q": "How fast do I get access?",
+        "a": "Immediately after payment, you receive a private access link. No manual approval."
+      },
+      {
+        "q": "Is the access link shared?",
+        "a": "No. It's generated for you and is not meant to be shared or reposted."
+      },
+      {
+        "q": "What if I need help?",
+        "a": "Message @drkingbd on Telegram with your order details."
+      }
+    ],
+    "reviews": [
+      {
+        "name": "Mandolarian",
+        "verified": true,
+        "rating": 5,
+        "text": "Went from copy-pasting other people's wrangler files to writing my own in a weekend. Worth it."
+      },
+      {
+        "name": "Nexus8881",
+        "verified": true,
+        "rating": 5,
+        "text": "Been building off this for two months now. The private link came through the second the payment cleared."
+      },
+      {
+        "name": "Shlerom43",
+        "verified": true,
+        "rating": 4,
+        "text": "Solid pricing for what's covered. Durable Objects section could go a little deeper."
+      },
+      {
+        "name": "chirosz",
+        "verified": true,
+        "rating": 5,
+        "text": "Templates alone saved me a weekend of debugging KV bindings."
+      }
+    ]
+  },
+  {
+    "id": "bot-building",
+    "name": "ULTRA Bot Building Course",
+    "image": "assets/courses/bot-building.svg",
+    "price": "$79",
+    "originalPrice": "$150",
+    "sold": 132,
+    "rating": 4.8,
+    "reviewCount": 37,
+    "payMethods": [
+      "USDT",
+      "BTC",
+      "ETH",
+      "TRX"
+    ],
+    "tagline": "Build a Telegram bot that actually ships: commands, webhooks, a real backend.",
+    "buyUrl": "https://wa.me/22541297930?text=I%20want%20the%20ULTRA%20Bot%20Building%20Course",
+    "gallery": [
+      {
+        "src": "assets/courses/bot-building-gallery/g1.svg",
+        "alt": "A bot command replying inside a webhook handler"
+      },
+      {
+        "src": "assets/courses/bot-building-gallery/g2.svg",
+        "alt": "A Telegram chat showing an order status reply"
+      },
+      {
+        "src": "assets/courses/bot-building-gallery/g3.svg",
+        "alt": "A bot core connected to four linked services"
+      },
+      {
+        "src": "assets/courses/bot-building-gallery/g4.svg",
+        "alt": "A deploy checklist with a private access link"
+      }
+    ],
+    "description": [
+      "This course takes you from an empty folder to a Telegram bot with real commands, a webhook, and a backend that remembers each chat.",
+      "You'll wire up Durable Objects for per-chat state, handle buttons and menus, and ship it behind your own domain.",
+      "Payment unlocks a private access link immediately. No waiting, no approval queue."
+    ],
+    "includes": [
+      "Full video course, watch at your own pace",
+      "Starter bot template with webhook routing",
+      "Private access link delivered instantly",
+      "Direct Telegram support from drkingbd"
+    ],
+    "faq": [
+      {
+        "q": "Do I need the config course first?",
+        "a": "No. This course stands alone, though the two pair well together."
+      },
+      {
+        "q": "How fast do I get access?",
+        "a": "Immediately after payment, you receive a private access link. No manual approval."
+      },
+      {
+        "q": "What if I need help?",
+        "a": "Message @drkingbd on Telegram with your order details."
+      }
+    ],
+    "reviews": [
+      {
+        "name": "RainCoat",
+        "verified": true,
+        "rating": 5,
+        "text": "My first bot went from toy to something people actually use in a week."
+      },
+      {
+        "name": "Boggy2000",
+        "verified": true,
+        "rating": 5,
+        "text": "The Durable Object section made per-chat state finally click for me."
+      },
+      {
+        "name": "Mingchin",
+        "verified": true,
+        "rating": 4,
+        "text": "Good pace. Wish there was more on inline keyboards."
+      }
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Temp Mail",
+    "user": "ttmpmail_bot",
+    "desc": "Temporary email addresses",
+    "tag": "Privacy"
+  },
+  {
+    "name": "Virtual UK SMS",
+    "user": "SmsBusUkBot",
+    "desc": "Virtual UK numbers for SMS",
+    "tag": "Privacy"
+  },
+  {
+    "name": "JSON Viewer",
+    "user": "jsonshow_bot",
+    "desc": "Read and inspect JSON",
+    "tag": "Developer"
+  },
+  {
+    "name": "FileNest Plus",
+    "user": "FileNestPlusBot",
+    "desc": "File hosting",
+    "tag": "Files"
+  },
+  {
+    "name": "Drive Search",
+    "user": "drivesearchBot",
+    "desc": "Search Google Drive",
+    "tag": "Files"
+  },
+  {
+    "name": "Secure Vault",
+    "user": "vault100_bot",
+    "desc": "Keep items in a private vault",
+    "tag": "Privacy"
+  },
+  {
+    "name": "Auto Forwarder",
+    "user": "CNForward_Bot",
+    "desc": "Forward messages automatically",
+    "tag": "Groups"
+  },
+  {
+    "name": "Auto Reactions",
+    "user": "",
+    "desc": "Automatic message reactions",
+    "tag": "Groups"
+  },
+  {
+    "name": "Raven HQ",
+    "user": "RavenHqBot",
+    "desc": "Multi-tool headquarters",
+    "tag": "Developer"
+  },
+  {
+    "name": "Group Privacy Plus",
+    "user": "GroupPrivacyPlusBot",
+    "desc": "Group management",
+    "tag": "Groups"
+  }
+]
