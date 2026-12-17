@@ -1,0 +1,17 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 225'>
+<rect width='400' height='225' fill='#100c2c'/>
+<circle cx='330' cy='190' r='110' fill='#52efc3' opacity='.12'/>
+<rect x='150' y='34' width='100' height='84' rx='16' fill='#15103a' stroke='#7657ff' stroke-width='2'/>
+<circle cx='175' cy='64' r='7' fill='#52efc3'/><circle cx='225' cy='64' r='7' fill='#52efc3'/>
+<rect x='178' y='84' width='44' height='8' rx='4' fill='#7657ff'/>
+<rect x='192' y='18' width='16' height='18' rx='4' fill='#7657ff'/>
+<g stroke='#2c2466' stroke-width='2' fill='none'>
+<path d='M150 76h-40M250 76h40'/>
+</g>
+<rect x='60' y='56' width='50' height='40' rx='10' fill='#1d1750'/>
+<rect x='290' y='56' width='50' height='40' rx='10' fill='#1d1750'/>
+<text x='70' y='80' fill='#f7c657' font-family='JetBrains Mono,monospace' font-size='11'>/start</text>
+<text x='298' y='80' fill='#ff7d9c' font-family='JetBrains Mono,monospace' font-size='11'>webhook</text>
+<rect x='70' y='150' width='260' height='46' rx='12' fill='#15103a' stroke='#2c2466'/>
+<text x='88' y='178' fill='#aca6d4' font-family='Manrope,sans-serif' font-size='13'>Durable Object session per chat</text>
+</svg>
