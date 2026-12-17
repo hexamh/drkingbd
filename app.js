@@ -17,30 +17,42 @@ const isInternal = (url) => INTERNAL_PAGE.test(url || '');
 const link = (url, props, ...kids) =>
   el('a', isInternal(url) ? { href: url, ...props } : { href: url, target: '_blank', rel: 'noopener noreferrer', ...props }, ...kids);
 
-const ICONS = {
-  'Temp Mail': 'M3 6h18v12H3zM3 7l9 7 9-7',
-  'Virtual UK SMS': 'M7 2h10v20H7zM11 18h2',
-  'JSON Viewer': 'M9 3C5 3 8 11 4 12c4 1 1 9 5 9M15 3c4 0 1 8 5 9-4 1-1 9-5 9',
-  'FileNest Plus': 'M3 5h6l2 3h10v11H3zM12 11v5M9.500 13.500h5',
-  'Drive Search': 'M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12M15 15l6 6',
-  'Secure Vault': 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
-  'Auto Forwarder': 'M3 18c0-7 4-10 12-10M11 3l6 5-6 5M18 4l3 4-3 4',
-  'Auto Reactions': 'M12 20C-4 10 6-1 12 7c6-8 16 3 0 13',
-  'Raven HQ': 'M3 7l5 5 4-8 4 8 5-5-2 13H5z',
-  'ULTRA Config Making Course': 'M12 3l9 4-9 4-9-4zM5 10v6c0 2 3 4 7 4s7-2 7-4v-6M21 7v7',
-  'Group Privacy Plus': 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',
+// Each category lives in its own JSON file under /data so any one list can be edited or handed off on its own.
+const DATA_FILES = {
+  brand: 'data/brand.json',
+  contact: 'data/contact.json',
+  courses: 'data/courses.json',
+  products: 'data/shop.json',
+  tools: 'data/tools.json',
+  bots: 'data/bots.json',
+  miniApps: 'data/mini-apps.json',
+  androidApps: 'data/android-apps.json',
+  projects: 'data/projects.json',
+  channels: 'data/channels.json',
 };
-const icon = (name) => {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  const path = document.createElementNS(ns, 'path');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('class', 'icon');
-  svg.setAttribute('aria-hidden', 'true');
-  path.setAttribute('d', ICONS[name] || ICONS['Raven HQ']);
-  svg.append(path);
-  return svg;
+async function loadData() {
+  const entries = await Promise.all(Object.entries(DATA_FILES).map(async ([key, path]) => {
+    const res = await fetch(path);
+    if (!res.ok) throw new Error(`${path} returned ${res.status}`);
+    return [key, await res.json()];
+  }));
+  return Object.fromEntries(entries);
+}
+
+// Bot icons are separate SVG files under assets/icons, recolored per category via a CSS mask.
+const ICON_SLUGS = {
+  'Temp Mail': 'temp-mail',
+  'Virtual UK SMS': 'virtual-uk-sms',
+  'JSON Viewer': 'json-viewer',
+  'FileNest Plus': 'filenest-plus',
+  'Drive Search': 'drive-search',
+  'Secure Vault': 'secure-vault',
+  'Auto Forwarder': 'auto-forwarder',
+  'Auto Reactions': 'auto-reactions',
+  'Raven HQ': 'raven-hq',
+  'Group Privacy Plus': 'group-privacy-plus',
 };
+const iconEl = (name) => el('div', { className: 'icon', style: `--icon-src:url('assets/icons/${ICON_SLUGS[name] || 'raven-hq'}.svg')` });
 
 const compact = (n) => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
 const stars = (rating) => '★'.repeat(Math.round(rating)) + '☆'.repeat(5 - Math.round(rating));
@@ -67,7 +79,7 @@ function card(i) {
   const url = urlOf(i);
   return el('li', { className: `card ${i.tag || ''}` },
     i.demo && el('span', { className: 'ribbon', textContent: 'Demo' }),
-    i.image ? el('img', { className: 'art', src: i.image, alt: '', loading: 'lazy' }) : icon(i.name),
+    i.image ? el('img', { className: 'art', src: i.image, alt: '', loading: 'lazy' }) : iconEl(i.name),
     el('h3', { textContent: i.name }),
     el('p', { textContent: i.desc || '' }),
     meta(i),
@@ -160,9 +172,7 @@ function renderStats(data) {
 
 async function init() {
   $('#year').textContent = new Date().getFullYear();
-  const res = await fetch('config.json');
-  if (!res.ok) throw new Error(`config.json returned ${res.status}`);
-  const data = await res.json();
+  const data = await loadData();
   data.courses = (data.courses ?? []).map((c) => ({ ...c, url: `course.html?id=${c.id}` }));
   for (const node of document.querySelectorAll('[data-text]')) node.textContent = data.brand[node.dataset.text];
   for (const key of Object.keys(render)) {

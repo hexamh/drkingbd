@@ -16,9 +16,9 @@ function openLightbox(src, alt) {
 
 async function init() {
   $('#year').textContent = new Date().getFullYear();
-  const res = await fetch('config.json');
-  if (!res.ok) throw new Error(`config.json returned ${res.status}`);
-  const { courses } = await res.json();
+  const res = await fetch('data/courses.json');
+  if (!res.ok) throw new Error(`data/courses.json returned ${res.status}`);
+  const courses = await res.json();
   if (!courses?.length) throw new Error('No courses configured');
 
   const wantedId = new URLSearchParams(location.search).get('id');
