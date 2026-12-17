@@ -1,0 +1,31 @@
+.crumb{padding-top:1.2rem;color:var(--mute);font-size:.9rem}.crumb a:hover{color:var(--gold)}
+.course-hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:2.5rem;align-items:center;padding-block:2.2rem 3rem}
+.course-hero h1{font-size:clamp(1.9rem,4.5vw,3.1rem);letter-spacing:-.03em;text-wrap:balance}
+.tagline{color:var(--mute);margin-block:1rem 1.4rem;max-width:42ch}
+.badges{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.badges li{list-style:none;padding:.4rem .9rem;border-radius:99px;background:#ffffff0d;border:1px solid var(--line);font-size:.85rem}
+.buy{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.price{font:800 2.2rem Unbounded,sans-serif;color:var(--gold)}
+.fineprint{margin-top:1rem;color:var(--mute);font-size:.85rem;max-width:40ch}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;border:1px solid var(--line);cursor:zoom-in;transition:.2s}
+.gallery img:hover{border-color:var(--gold);transform:translateY(-3px)}
+.gallery img:first-child{grid-column:1/-1;aspect-ratio:16/7}
+.course-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,320px);gap:2.5rem;align-items:start;padding-block:1rem 3rem}
+.desc p{color:var(--mute);margin-bottom:1.1rem;max-width:62ch}
+.includes{position:sticky;top:100px;padding:1.6rem;border-radius:24px;border:1px solid var(--line);background:var(--panel)}
+.includes h2{font-size:1.1rem;margin-bottom:1rem}
+.includes ul{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.4rem}
+.includes li{display:flex;gap:.6rem;color:var(--mute);font-size:.92rem}
+.includes li::before{content:"✓";color:var(--mint);font-weight:800}
+.wide-btn{display:block;text-align:center}
+.faq{padding-block:1rem 4rem}
+.faq details{border-bottom:1px solid var(--line);padding-block:1rem}
+.faq summary{cursor:pointer;font:800 1rem Unbounded,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-size:1.3rem}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--mute);margin-top:.8rem;max-width:62ch}
+.lightbox{position:fixed;inset:0;display:none;place-items:center;background:#000c;padding:2rem;z-index:10}
+.lightbox.on{display:grid}.lightbox img{max-width:min(90vw,900px);max-height:85vh;border-radius:12px}
+@media(max-width:860px){.course-body{grid-template-columns:1fr}.includes{position:static}}

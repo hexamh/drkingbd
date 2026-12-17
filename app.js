@@ -4,10 +4,17 @@ const el = (tag, props = {}, ...kids) => {
   node.append(...kids.filter(Boolean));
   return node;
 };
-// Only https links from config.json are ever made clickable.
-const safe = (url) => (/^https:\/\//i.test(url || '') ? url : '');
+// Only https links and this site's own .html pages from config.json are ever made clickable.
+const safe = (url) => {
+  if (!url) return '';
+  if (/^https:\/\//i.test(url)) return url;
+  if (/^[\w-]+\.html$/i.test(url)) return url;
+  return '';
+};
 const urlOf = (i) => safe(i.url || (i.user && `https://t.me/${i.user}`));
-const link = (url, props, ...kids) => el('a', { href: url, target: '_blank', rel: 'noopener noreferrer', ...props }, ...kids);
+const isInternal = (url) => /^[\w-]+\.html$/i.test(url || '');
+const link = (url, props, ...kids) =>
+  el('a', isInternal(url) ? { href: url, ...props } : { href: url, target: '_blank', rel: 'noopener noreferrer', ...props }, ...kids);
 
 const ICONS = {
   'Temp Mail': 'M3 6h18v12H3zM3 7l9 7 9-7',
@@ -19,6 +26,7 @@ const ICONS = {
   'Auto Forwarder': 'M3 18c0-7 4-10 12-10M11 3l6 5-6 5M18 4l3 4-3 4',
   'Auto Reactions': 'M12 20C-4 10 6-1 12 7c6-8 16 3 0 13',
   'Raven HQ': 'M3 7l5 5 4-8 4 8 5-5-2 13H5z',
+  'ULTRA Config Making Course': 'M12 3l9 4-9 4-9-4zM5 10v6c0 2 3 4 7 4s7-2 7-4v-6M21 7v7',
   'Group Privacy Plus': 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',
 };
 const icon = (name) => {
