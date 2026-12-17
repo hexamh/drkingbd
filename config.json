@@ -5,7 +5,7 @@
     { "name": "Chat on WhatsApp", "url": "https://wa.me/22541297930" }
   ],
   "products": [
-    { "name": "ULTRA Config Making Course", "desc": "Build and ship production configs step by step. Instant access after payment.", "url": "course.html", "sold": 214, "rating": 4.9, "reviews": 58 },
+    { "name": "ULTRA Config Making Course", "desc": "ULTRA Config Making Course – Master OpenBullet 1/2 & SilverBullet configs. Bypass Cloudflare, Akamai, reCAPTCHA, hCaptcha, PX, and more. SSL unpinning, API configs, and high-tier captures. 0 to 100. All countries.", "url": "course.html", "sold": 214, "rating": 4.9, "reviews": 58 },
     { "name": "Visatk Shop", "desc": "Digital goods and software licenses with automated delivery and crypto checkout.", "url": "https://visatk.us", "sold": 3400, "rating": 4.8, "reviews": 612 },
     { "name": "MegaCloud Shop Bot", "desc": "Shop from inside Telegram.", "url": "https://t.me/MegaCloudShopBot", "sold": 980, "rating": 4.6, "reviews": 145 },
     { "name": "Config Pack: Starter Bundle", "desc": "Tested wrangler.jsonc templates for Workers, Durable Objects and KV. Order by message.", "url": "https://t.me/drkingbd", "sold": 331, "rating": 4.7, "reviews": 64 },
@@ -22,14 +22,14 @@
     "tagline": "Stop copy-pasting configs you don't understand. Build your own, from zero.",
     "buyUrl": "https://wa.me/22541297930?text=I%20want%20the%20ULTRA%20Config%20Making%20Course",
     "gallery": [
-      { "src": "assets/course/gal-1.svg", "alt": "Deploying a config with wrangler in a terminal" },
-      { "src": "assets/course/gal-2.svg", "alt": "wrangler.jsonc, a Durable Object and AI Gateway setup side by side" },
-      { "src": "assets/course/gal-3.svg", "alt": "A config core connected to four linked services" },
-      { "src": "assets/course/gal-4.svg", "alt": "A private access link delivered after checkout" }
+      { "src": "assets/course/b7d3d474d21c4d56b9a326e9c31a2784.webp", "alt": "Extract config targets from mobile apps—convert mobile API calls into OpenBullet configs" },
+      { "src": "assets/course/a2b20cc4b2a54a8a89134b6ccd32b4d0.webp", "alt": "OpenBullet 2 & SilverBullet" },
+      { "src": "assets/course/f8684972ae6c4d269c27754cba85794b.webp", "alt": "ULTRA Config Making Course | Bypass All Securities!" },
+      { "src": "assets/course/151500974-5cb7a9fd-766b-44ab-b32e-f7d623c0e7dd.png", "alt": "A private access link delivered after checkout" }
     ],
     "description": [
       "This course teaches you to build the configs behind bots, shops and gateways yourself, instead of trusting ones you found online.",
-      "You'll go from a blank wrangler.jsonc to a deployed, working setup: routing, secrets, storage bindings and the mistakes that leak them.",
+      "Includes: Ready-made HD video training (10+ hours), UHQ combo starter pack (10,000+ verified combos), Toolset pack (checkers, parsers, validators), SSL unpinning scripts + Frida setup guide, Lifetime access + future updates, Private Telegram support channel.",
       "Payment unlocks a private access link immediately. No waiting, no approval queue."
     ],
     "includes": [
