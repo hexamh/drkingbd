@@ -4,40 +4,106 @@ const el = (tag, props = {}, ...kids) => {
   node.append(...kids.filter(Boolean));
   return node;
 };
-const link = (url, ...kids) =>
-  url ? el('a', { href: url, target: '_blank', rel: 'noopener' }, ...kids) : el('div', { className: 'soon' }, ...kids);
+// Only https links from config.json are ever made clickable.
+const safe = (url) => (/^https:\/\//i.test(url || '') ? url : '');
+const urlOf = (i) => safe(i.url || (i.user && `https://t.me/${i.user}`));
+const link = (url, props, ...kids) => el('a', { href: url, target: '_blank', rel: 'noopener noreferrer', ...props }, ...kids);
 
-function card(item) {
-  const url = item.url || (item.user && `https://t.me/${item.user}`);
-  return el('li', {}, link(url,
-    item.image && el('img', { src: item.image, alt: '', loading: 'lazy' }),
-    el('h3', { textContent: item.name }),
-    el('p', { textContent: item.desc || '' }),
-    el('small', { textContent: item.user ? `@${item.user}` : url ? 'Open' : 'Coming soon' })));
+const ICONS = {
+  'Temp Mail': 'M3 6h18v12H3zM3 7l9 7 9-7',
+  'Virtual UK SMS': 'M7 2h10v20H7zM11 18h2',
+  'JSON Viewer': 'M9 3C5 3 8 11 4 12c4 1 1 9 5 9M15 3c4 0 1 8 5 9-4 1-1 9-5 9',
+  'FileNest Plus': 'M3 5h6l2 3h10v11H3zM12 11v5M9.500 13.500h5',
+  'Drive Search': 'M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12M15 15l6 6',
+  'Secure Vault': 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
+  'Auto Forwarder': 'M3 18c0-7 4-10 12-10M11 3l6 5-6 5M18 4l3 4-3 4',
+  'Auto Reactions': 'M12 20C-4 10 6-1 12 7c6-8 16 3 0 13',
+  'Raven HQ': 'M3 7l5 5 4-8 4 8 5-5-2 13H5z',
+  'Group Privacy Plus': 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',
+};
+const icon = (name) => {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  const path = document.createElementNS(ns, 'path');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('class', 'icon');
+  svg.setAttribute('aria-hidden', 'true');
+  path.setAttribute('d', ICONS[name] || ICONS['Raven HQ']);
+  svg.append(path);
+  return svg;
+};
+
+let toastTimer;
+function toast(text) {
+  $('#toast').textContent = text;
+  $('#toast').classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('#toast').classList.remove('on'), 1800);
 }
-const row = (i) => el('li', {}, link(i.url,
-  el('h3', { textContent: i.name }),
-  el('span', { textContent: i.desc || i.url.replace('https://', '') })));
+const copy = (text) => navigator.clipboard.writeText(text).then(() => toast(`Copied ${text}`), () => toast('Copy failed'));
+
+function card(i) {
+  const url = urlOf(i);
+  return el('li', { className: `card ${i.tag || ''}` },
+    i.image ? el('img', { src: i.image, alt: '', width: 52, height: 52 }) : icon(i.name),
+    el('h3', { textContent: i.name }),
+    el('p', { textContent: i.desc || '' }),
+    el('div', { className: 'foot' },
+      url ? link(url, { textContent: i.user ? 'Open bot' : 'Open' }) : el('span', { textContent: 'Coming soon' }),
+      i.user && el('button', { type: 'button', className: 'copy', textContent: `@${i.user}`, title: 'Copy username', onclick: () => copy(`@${i.user}`) })));
+}
+const chat = (i) => el('li', {}, link(urlOf(i), {},
+  el('b', { textContent: i.name[0].toUpperCase(), ariaHidden: 'true' }),
+  el('div', {}, el('h3', { textContent: i.name }), el('small', { textContent: urlOf(i).replace('https://', '') }))));
 const render = {
-  bots: card, products: card, miniApps: card, androidApps: card,
-  projects: row, channels: row,
-  contact: (i) => el('li', {}, link(i.url, i.name)),
+  bots: card, products: card, miniApps: card, androidApps: card, channels: chat, projects: chat,
+  contact: (i) => el('li', {}, link(urlOf(i), { textContent: i.name })),
 };
 const fill = (key, items) => $(`[data-list="${key}"]`).replaceChildren(...items.map(render[key]));
+
+// Reduce a handle, link or number to one comparable key.
+function keyOf(raw) {
+  const s = raw.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
+  if (/^\+?[\d\s()-]+$/.test(s)) return `wa:${s.replace(/\D/g, '')}`;
+  const [host, path = ''] = s.split(/[/?#]/);
+  if (host === 'wa.me') return `wa:${path}`;
+  if (host === 't.me' || host === 'telegram.me') return path;
+  return host.replace(/^@/, '');
+}
+
+function setupVerify(data) {
+  const official = new Map(Object.keys(render).flatMap((k) => data[k] ?? [])
+    .filter(urlOf).map((i) => [keyOf(urlOf(i)), i.name]));
+  $('#verify').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = official.get(keyOf($('#handle').value));
+    $('#verdict').className = name ? 'ok' : 'bad';
+    $('#verdict').textContent = name
+      ? `✓ Official: ${name}`
+      : '✕ Not on the official list. Do not send money or codes to it.';
+  });
+  $('#handle').addEventListener('input', () => { $('#verdict').textContent = ''; });
+}
 
 function setupSearch(bots) {
   let tag = 'All';
   const apply = () => {
-    const q = $('#q').value.trim().toLowerCase();
+    const q = $('#q').value.trim().toLowerCase().replace(/^@/, '');
     const found = bots.filter((b) => (tag === 'All' || b.tag === tag) &&
       `${b.name} ${b.user} ${b.desc}`.toLowerCase().includes(q));
     fill('bots', found);
     $('#none').hidden = found.length > 0;
-    for (const b of $('#filters').children) b.ariaPressed = String(b.textContent === tag);
+    for (const b of $('#filters').children) b.ariaPressed = String(b.dataset.tag === tag);
   };
-  $('#filters').replaceChildren(...['All', ...new Set(bots.map((b) => b.tag))].map((t) =>
-    el('button', { type: 'button', textContent: t, onclick: () => { tag = t; apply(); } })));
+  $('#filters').replaceChildren(...['All', ...new Set(bots.map((b) => b.tag))].map((t) => {
+    const b = el('button', { type: 'button', textContent: t, onclick: () => { tag = t; apply(); } });
+    b.dataset.tag = t;
+    return b;
+  }));
   $('#q').addEventListener('input', apply);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && !e.target.matches('input')) { e.preventDefault(); $('#q').focus(); }
+  });
   apply();
 }
 
@@ -54,8 +120,10 @@ async function init() {
     if (key !== 'bots') fill(key, items);
   }
   setupSearch(data.bots ?? []);
-  if (location.hash) $(location.hash)?.scrollIntoView();
+  setupVerify(data);
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
+$('#verify').addEventListener('submit', (e) => e.preventDefault());
 init().catch((err) => {
   console.error(err);
   $('[data-text="intro"]').textContent = 'The site content did not load. Refresh the page, or message @drkingbd on Telegram.';
