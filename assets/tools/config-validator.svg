@@ -1,1 +1,11 @@
-
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 225'>
+<rect width='400' height='225' fill='#100c2c'/>
+<rect x='40' y='32' width='320' height='160' rx='18' fill='#15103a' stroke='#2c2466'/>
+<rect x='64' y='58' width='150' height='12' rx='6' fill='#2c2466'/>
+<rect x='64' y='80' width='200' height='12' rx='6' fill='#2c2466'/>
+<rect x='64' y='102' width='120' height='12' rx='6' fill='#ff7d9c'/>
+<rect x='64' y='124' width='170' height='12' rx='6' fill='#2c2466'/>
+<circle cx='300' cy='108' r='46' fill='#100c2c' stroke='#52efc3' stroke-width='3'/>
+<path d='M282 108l12 13 24-28' stroke='#52efc3' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/>
+<text x='64' y='164' fill='#aca6d4' font-family='JetBrains Mono,monospace' font-size='12'>3 warnings fixed, 0 errors left</text>
+</svg>
