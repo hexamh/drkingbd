@@ -4,15 +4,16 @@ const el = (tag, props = {}, ...kids) => {
   node.append(...kids.filter(Boolean));
   return node;
 };
-// Only https links and this site's own .html pages from config.json are ever made clickable.
+// Only https links and this site's own .html pages (optionally with a query string) are ever made clickable.
+const INTERNAL_PAGE = /^[\w-]+\.html(\?[\w%.=&-]*)?$/i;
 const safe = (url) => {
   if (!url) return '';
   if (/^https:\/\//i.test(url)) return url;
-  if (/^[\w-]+\.html$/i.test(url)) return url;
+  if (INTERNAL_PAGE.test(url)) return url;
   return '';
 };
 const urlOf = (i) => safe(i.url || (i.user && `https://t.me/${i.user}`));
-const isInternal = (url) => /^[\w-]+\.html$/i.test(url || '');
+const isInternal = (url) => INTERNAL_PAGE.test(url || '');
 const link = (url, props, ...kids) =>
   el('a', isInternal(url) ? { href: url, ...props } : { href: url, target: '_blank', rel: 'noopener noreferrer', ...props }, ...kids);
 
@@ -44,10 +45,11 @@ const icon = (name) => {
 const compact = (n) => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
 const stars = (rating) => '★'.repeat(Math.round(rating)) + '☆'.repeat(5 - Math.round(rating));
 function meta(i) {
+  const reviewCount = i.reviews ?? i.reviewCount;
   if (!i.rating && !i.sold) return null;
   const bits = [];
   if (i.rating) bits.push(el('span', { className: 'stars', textContent: stars(i.rating) }));
-  if (i.rating) bits.push(el('span', { textContent: `${i.rating.toFixed(1)}${i.reviews ? ` (${compact(i.reviews)})` : ''}` }));
+  if (i.rating) bits.push(el('span', { textContent: `${i.rating.toFixed(1)}${reviewCount ? ` (${compact(reviewCount)})` : ''}` }));
   if (i.sold) bits.push(el('span', { textContent: `${compact(i.sold)} sold` }));
   return el('p', { className: 'meta' }, ...bits);
 }
@@ -64,19 +66,33 @@ const copy = (text) => navigator.clipboard.writeText(text).then(() => toast(`Cop
 function card(i) {
   const url = urlOf(i);
   return el('li', { className: `card ${i.tag || ''}` },
-    i.image ? el('img', { src: i.image, alt: '', width: 52, height: 52 }) : icon(i.name),
+    i.demo && el('span', { className: 'ribbon', textContent: 'Demo' }),
+    i.image ? el('img', { className: 'art', src: i.image, alt: '', loading: 'lazy' }) : icon(i.name),
     el('h3', { textContent: i.name }),
     el('p', { textContent: i.desc || '' }),
     meta(i),
     el('div', { className: 'foot' },
-      url ? link(url, { textContent: i.user ? 'Open bot' : 'Open' }) : el('span', { textContent: 'Coming soon' }),
+      url ? link(url, { textContent: i.user ? 'Open bot' : i.demo ? 'Ask about this' : 'Open' }) : el('span', { textContent: 'Coming soon' }),
       i.user && el('button', { type: 'button', className: 'copy', textContent: `@${i.user}`, title: 'Copy username', onclick: () => copy(`@${i.user}`) })));
+}
+function courseCard(i) {
+  const url = urlOf(i);
+  return el('li', { className: 'card' },
+    i.image && el('img', { className: 'art', src: i.image, alt: '', loading: 'lazy' }),
+    el('h3', { textContent: i.name }),
+    el('p', { textContent: i.tagline || '' }),
+    meta(i),
+    el('div', { className: 'price-line' },
+      i.originalPrice && el('span', { className: 'old', textContent: i.originalPrice }),
+      el('span', { className: 'now', textContent: i.price })),
+    el('div', { className: 'foot' }, link(url, { textContent: 'View course →' })));
 }
 const chat = (i) => el('li', {}, link(urlOf(i), {},
   el('b', { textContent: i.name[0].toUpperCase(), ariaHidden: 'true' }),
   el('div', {}, el('h3', { textContent: i.name }), el('small', { textContent: urlOf(i).replace('https://', '') }))));
 const render = {
-  bots: card, products: card, miniApps: card, androidApps: card, channels: chat, projects: chat,
+  courses: courseCard, bots: card, products: card, tools: card, miniApps: card, androidApps: card,
+  channels: chat, projects: chat,
   contact: (i) => el('li', {}, link(urlOf(i), { textContent: i.name })),
 };
 const fill = (key, items) => $(`[data-list="${key}"]`).replaceChildren(...items.map(render[key]));
@@ -93,7 +109,7 @@ function keyOf(raw) {
 
 function setupVerify(data) {
   const official = new Map(Object.keys(render).flatMap((k) => data[k] ?? [])
-    .filter(urlOf).map((i) => [keyOf(urlOf(i)), i.name]));
+    .filter((i) => urlOf(i) && !isInternal(urlOf(i))).map((i) => [keyOf(urlOf(i)), i.name]));
   $('#verify').addEventListener('submit', (e) => {
     e.preventDefault();
     const name = official.get(keyOf($('#handle').value));
@@ -130,12 +146,14 @@ function setupSearch(bots) {
 function renderStats(data) {
   const el_ = $('#stats');
   if (!el_) return;
-  const rated = (data.products ?? []).filter((p) => p.rating);
-  const sold = (data.products ?? []).reduce((sum, p) => sum + (p.sold || 0), 0);
+  const pool = [...(data.products ?? []), ...(data.courses ?? [])];
+  const rated = pool.filter((p) => p.rating);
+  const sold = pool.reduce((sum, p) => sum + (p.sold || 0), 0);
   const avg = rated.length ? rated.reduce((sum, p) => sum + p.rating, 0) / rated.length : 0;
+  const reviewTotal = rated.reduce((s, p) => s + (p.reviews ?? p.reviewCount ?? 0), 0);
   el_.replaceChildren(
     el('li', {}, el('b', { textContent: `${compact(sold)}+` }), el('span', { textContent: 'orders delivered' })),
-    el('li', {}, el('b', { textContent: avg ? avg.toFixed(1) : '—' }), el('span', { textContent: `average rating · ${rated.reduce((s, p) => s + (p.reviews || 0), 0)} reviews` })),
+    el('li', {}, el('b', { textContent: avg ? avg.toFixed(1) : '—' }), el('span', { textContent: `average rating · ${compact(reviewTotal)} reviews` })),
     el('li', {}, el('b', { textContent: String((data.bots ?? []).length) }), el('span', { textContent: 'bots live' })),
     el('li', {}, el('b', { textContent: String((data.channels ?? []).length) }), el('span', { textContent: 'channels' })));
 }
@@ -145,6 +163,7 @@ async function init() {
   const res = await fetch('config.json');
   if (!res.ok) throw new Error(`config.json returned ${res.status}`);
   const data = await res.json();
+  data.courses = (data.courses ?? []).map((c) => ({ ...c, url: `course.html?id=${c.id}` }));
   for (const node of document.querySelectorAll('[data-text]')) node.textContent = data.brand[node.dataset.text];
   for (const key of Object.keys(render)) {
     const items = data[key] ?? [];

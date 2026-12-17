@@ -18,11 +18,17 @@ async function init() {
   $('#year').textContent = new Date().getFullYear();
   const res = await fetch('config.json');
   if (!res.ok) throw new Error(`config.json returned ${res.status}`);
-  const { course } = await res.json();
-  if (!course) throw new Error('No course configured');
+  const { courses } = await res.json();
+  if (!courses?.length) throw new Error('No courses configured');
+
+  const wantedId = new URLSearchParams(location.search).get('id');
+  const course = courses.find((c) => c.id === wantedId) ?? courses[0];
 
   for (const node of document.querySelectorAll('[data-text]')) node.textContent = course[node.dataset.text];
   document.title = `${course.name} — ${course.price} | drkingbd`;
+  document.querySelector('.crumb span').textContent = course.name;
+  document.querySelector('meta[name=description]').content = `${course.tagline} Instant access after payment. ${course.price}.`;
+  document.querySelector('link[rel=canonical]').href = `https://drkingbd.cc/course.html?id=${course.id}`;
 
   $('#gallery').replaceChildren(...course.gallery.map((g) =>
     el('img', { src: g.src, alt: g.alt, loading: 'lazy', onclick: () => openLightbox(g.src, g.alt) })));
@@ -57,6 +63,17 @@ async function init() {
       r.verified && el('span', { className: 'verified', textContent: '✓ Verified customer' })),
     el('span', { className: 'stars', textContent: stars(r.rating) }),
     el('p', { textContent: r.text }))));
+
+  const others = courses.filter((c) => c.id !== course.id);
+  if (others.length) {
+    document.getElementById('related').hidden = false;
+    $('#relatedList').replaceChildren(...others.map((c) => el('li', { className: 'card' },
+      c.image && el('img', { className: 'art', src: c.image, alt: '', loading: 'lazy' }),
+      el('h3', { textContent: c.name }),
+      el('p', { textContent: c.tagline || '' }),
+      el('div', { className: 'price-line' }, el('span', { className: 'now', textContent: c.price })),
+      el('div', { className: 'foot' }, el('a', { href: `course.html?id=${c.id}`, textContent: 'View course →' })))));
+  }
 
   for (const btn of [$('#buy'), $('#buy2')]) btn.href = course.buyUrl;
 }
